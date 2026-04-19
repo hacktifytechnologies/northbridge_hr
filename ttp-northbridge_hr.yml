@@ -1,4 +1,4 @@
-- name: 'HACKTIFY: Setup Northbridge HR Portal Lab'
+- name: 'HACKTIFY: Setup northbridge hr Lab'
   id: 6889b4d5-0b99-8410-7d2a-76f3f7413f0e
   description: >-
     An HR recruitment portal is running on port 8093. The platform allows HR
@@ -17,16 +17,13 @@
     - name: sh
       platform: linux
       command: |
-        git clone https://github.com/hacktifytechnologies/northbridge_hr /opt/hacktify/northbridge_hr
-        cd /opt/hacktify/northbridge_hr
-        chmod +x setup.sh
-        bash setup.sh -a
+        git clone https://github.com/hacktifytechnologies/northbridge_hr /opt/hacktify/northbridge_hr && cd /opt/hacktify/northbridge_hr && docker compose pull && docker compose up -d && echo 'Lab deployment complete'
       code: null
       language: null
       build_target: null
       payloads: []
       uploads: []
-      timeout: 300
+      timeout: 600
       parsers: []
       cleanup: []
       variations: []
