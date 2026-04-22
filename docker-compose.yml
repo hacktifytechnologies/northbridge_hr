@@ -1,25 +1,12 @@
 services:
   web:
-    image: hacktifytechnologies/northbridge-hr:1.0
+    image: hacktifytechnologies/northbridge-hr:latest
     container_name: northbridge-hr
     ports:
       - "8093:80"
+    restart: unless-stopped
     environment:
-      DB_HOST: db
+      DB_HOST: 127.0.0.1
       DB_NAME: northbridge_hr
-      DB_USER: root
-      DB_PASS: root
-    depends_on:
-      - db
-
-  db:
-    image: hacktifytechnologies/mysql-5.7:lab
-    container_name: northbridge-hr-mysql
-    restart: always
-    environment:
-      MYSQL_DATABASE: northbridge_hr
-      MYSQL_ROOT_PASSWORD: root
-    volumes:
-      - ./database.sql:/docker-entrypoint-initdb.d/database.sql
-    ports:
-      - "3308:3306"
+      DB_USER: app
+      DB_PASS: app123
